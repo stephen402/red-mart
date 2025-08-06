@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Red Mart | Natural Products</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Firebase App -->
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+
+<!-- Firebase Analytics -->
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-analytics-compat.js"></script>
+
+<!-- Firestore (optional for storing orders) -->
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-D4YSTFZCME');
+</script>
+
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <img src="remart logo.jpg.jpg" alt="Red Mart Logo" />
+      <h1>Red Mart</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="cart.html">Cart</a></li>  
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h2>Experience the Power of Nature</h2>
+    <p>Karupatti Herbal Powder – 100% Natural & Chemical-Free</p>
+    <button onclick="location.href='#shop'">Shop Now</button>
+  </section>
+
+  <section class="benefits">
+    <h3>Why Choose Red Mart?</h3>
+    <ul>
+      <li>🌿 100% Natural</li>
+      <li>✔️ FSSAI Certified</li>
+      <li>📦 Eco Packaging</li>
+      <li>🚚 Fast Delivery</li>
+    </ul>
+  </section>
+
+ <section class="products" id="shop">
+  <!-- Product section -->
+<div class="product-card">
+  <img src="first product.jpg" alt="Karupatti 250g" />
+  <h3>Karupatti Herbal Powder - 250g</h3>
+  <p>₹200</p>
+  <button onclick="addToCart('Karupatti 250g', 200)">Add to Cart</button>
+</div>
+
+<div class="product-card">
+  <img src="first product.jpg" alt="Karupatti 500g" />
+  <h3>Karupatti Herbal Powder - 500g</h3>
+  <p>₹350</p>
+  <button onclick="addToCart('Karupatti 500g', 350)">Add to Cart</button>
+</div>
+
+<!-- Go to cart button -->
+<a href="cart.html"><button>🛒 Go to Cart</button></a>
+
+<!-- 🔽 Place this script at the bottom of the file -->
+<script>
+  function addToCart(name, price) 
+ {let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push({ name, price });  // ✅ Use "name", not "productName"
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert(name + " added to cart!");}
+ 
+
+</script>
+
+</body>
+</html>
+</section>
+<section id="cart-section" class="cart-section">
+  <h2>Your Cart</h2>
+  <ul id="cart-items">
+    <li>No items in cart</li>
+  </ul>
+  <p><strong>Total: ₹<span id="cart-total">0</span></strong></p>
+  <button onclick="clearCart()">🧹 Clear Cart</button>
+  <a href="checkout.html"><button>Proceed to Checkout</button></a>
+</section>
+
+
+
+  <section class="contact" id="contact">
+    <h3>Contact Us</h3>
+    <p>Email: emima8862@gmail.com</p>
+    <p>Phone: +91-9025925129</p>
+  </section>
+
+  <footer>
+    <p>© 2025 Red Mart | Built with ❤️</p>
+  </footer>
+
+  <div class="cart-icon" onclick="location.href='#cart'">🛒</div>
+  <a class="whatsapp-button" href="https://wa.me/919000000000" target="_blank" title="Chat with us">💬</a>
+
+  <script>
+    let cart = [];
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartItems = document.getElementById('cart-items');
+      const cartTotal = document.getElementById('cart-total');
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<p>No items in cart</p>';
+        cartTotal.innerHTML = '<strong>Total:</strong> ₹0';
+        return;
+      }
+
+      cartItems.innerHTML = '';
+      let total = 0;
+      cart.forEach(item => {
+        total += item.price;
+        const p = document.createElement('p');
+        p.textContent = `${item.name} - ₹${item.price}`;
+        cartItems.appendChild(p);
+      });
+      cartTotal.innerHTML = `<strong>Total:</strong> ₹${total}`;
+    }
+
+    function checkoutCart() {
+      alert('Proceeding to checkout with total ₹' + cart.reduce((t, i) => t + i.price, 0));
+    }
+  </script>
+  <body>
+  <!-- ... existing content ... -->
+
+  <section class="hero" id="home">
+    <h2>Experience the Power of Nature</h2>
+    <p>Karupatti Herbal Powder – 100% Natural & Chemical-Free</p>
+    <button onclick="location.href='#shop'">Shop Now</button>
+  </section>
+  <script>
+  // Add to Cart function
+  function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push({ name, price });  // consistent key: name
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(`${name} added to cart!`);
+    renderCart();
+  }
+
+  // Render Cart function
+  function renderCart() {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const cartList = document.getElementById("cart-items");
+    const totalEl = document.getElementById("cart-total");
+
+    cartList.innerHTML = "";
+    let total = 0;
+
+    if (cart.length === 0) {
+      cartList.innerHTML = "<li>No items in cart</li>";
+    } else {
+      cart.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = `${item.name} - ₹${item.price}`;
+        cartList.appendChild(li);
+        total += Number(item.price);
+      });
+    }
+
+    totalEl.textContent = total;
+  }
+
+  // Clear Cart function
+  function clearCart() {
+    localStorage.removeItem("cart");
+    renderCart();
+    alert("Cart cleared!");
+  }
+
+  // Auto-render cart when page loads
+  document.addEventListener("DOMContentLoaded", renderCart);
+</script>
+
+</body>
+</html>

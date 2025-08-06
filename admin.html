@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin - Order List</title>
+</head>
+<body>
+  <h1>All Orders</h1>
+  <div id="orders-container"></div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <!-- Firebase Config -->
+  <script>
+    const firebaseConfig = {
+  apiKey: "AIzaSyA9HdLV2nyTWuI2RZWvjJLvd2dxtm1ra78",
+  authDomain: "redmart-herbal.firebaseapp.com",
+  projectId: "redmart-herbal",
+  storageBucket: "redmart-herbal.firebasestorage.app",
+  messagingSenderId: "230886780652",
+  appId: "1:230886780652:web:4214baadd12a52b905bfc9",
+  measurementId: "G-D4YSTFZCME"
+};
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+  </script>
+
+  <!-- Script to Fetch & Display Orders -->
+  <script>
+    async function fetchOrders() {
+      const ordersContainer = document.getElementById("orders-container");
+      const snapshot = await db.collection("orders")
+        .orderBy("timestamp", "desc")  // ✅ Sort by time
+        .get();
+
+      snapshot.forEach(doc => {
+        const order = doc.data();
+        const div = document.createElement("div");
+        div.innerHTML = `
+          <strong>${order.name}</strong><br>
+          📞 ${order.phone}<br>
+          📦 ${order.cart.map(item => item.name).join(", ")}<br>
+          💵 Total: ₹${order.total}<br>
+          🕒 Date: ${order.date} | Time: ${order.time}<br><hr>`;
+        ordersContainer.appendChild(div);
+      });
+    }
+
+    fetchOrders();
+  </script>
+</body>
+</html>

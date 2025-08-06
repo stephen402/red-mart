@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Cart - Red Mart</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Your Cart</h1>
+    <nav>
+      <a href="index.html">Home</a>
+    </nav>
+  </header>
+
+  <section id="cart-section">
+    <ul id="cart-items">
+      <li>Loading cart items...</li>
+    </ul>
+
+    <p><strong>Total:</strong> ₹<span id="total">0</span></p>
+
+    <button onclick="clearCart()">🧹 Clear Cart</button>
+    <a href="checkout.html"><button>Proceed to Checkout</button></a>
+  </section>
+
+  <script>
+    function renderCart() {
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const cartList = document.getElementById("cart-items");
+  const cartTotal = document.getElementById("cart-total");
+
+  cartList.innerHTML = "";
+  let total = 0;
+
+  if (cart.length === 0) {
+    cartList.innerHTML = "<li>No items in cart</li>";
+  } else {
+    cart.forEach(item => {
+      const li = document.createElement("li");
+      li.textContent = `${item.name} - ₹${item.price}`;  // ✅ Correct key
+      cartList.appendChild(li);
+      total += Number(item.price);  // ✅ Add price to total
+    });
+  }
+
+  cartTotal.textContent = total;
+}
+
+
+    function clearCart() {
+      localStorage.removeItem("cart");
+      alert("Cart cleared!");
+      location.reload();
+    }
+  </script>
+  <script>
+  // Add to Cart function
+  function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push({ name, price });  // consistent key: name
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert(`${name} added to cart!`);
+    renderCart();
+  }
+
+  // Render Cart function
+  function renderCart() {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const cartList = document.getElementById("cart-items");
+    const totalEl = document.getElementById("cart-total");
+
+    cartList.innerHTML = "";
+    let total = 0;
+
+    if (cart.length === 0) {
+      cartList.innerHTML = "<li>No items in cart</li>";
+    } else {
+      cart.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = `${item.name} - ₹${item.price}`;
+        cartList.appendChild(li);
+        total += Number(item.price);
+      });
+    }
+
+    totalEl.textContent = total;
+  }
+
+  // Clear Cart function
+  function clearCart() {
+    localStorage.removeItem("cart");
+    renderCart();
+    alert("Cart cleared!");
+  }
+
+  // Auto-render cart when page loads
+  document.addEventListener("DOMContentLoaded", renderCart);
+</script>
+
+</body>
+</html>

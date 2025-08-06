@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Checkout | Red Mart</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+      background-color: #f4f4f4;
+    }
+    h2 {
+      text-align: center;
+    }
+    form {
+      max-width: 500px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+    }
+    #cart-preview {
+      margin-top: 20px;
+      background: #fefefe;
+      padding: 15px;
+      border: 1px solid #ccc;
+    }
+  </style>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <h2>Place Your Order</h2>
+
+  <div id="cart-preview">
+    <h3>Your Cart:</h3>
+    <ul id="cart-items"></ul>
+    <p><strong>Total: ₹<span id="cart-total">0</span></strong></p>
+  </div>
+
+  <form onsubmit="submitOrder(event)">
+    <input type="text" id="name" placeholder="Your Name" required />
+    <input type="text" id="phone" placeholder="Phone Number" required />
+    <textarea id="address" placeholder="Delivery Address" required></textarea>
+    <button type="submit">Place Order</button>
+  </form>
+
+  <script>
+    // ✅ Firebase Config
+    const firebaseConfig = {
+      apiKey: "AIzaSyA9HdLV2nyTWuI2RZWvjJLvd2dxtm1ra78",
+      authDomain: "redmart-herbal.firebaseapp.com",
+      projectId: "redmart-herbal",
+      storageBucket: "redmart-herbal.appspot.com",
+      messagingSenderId: "230886780652",
+      appId: "1:230886780652:web:4214baadd12a52b905bfc9",
+      measurementId: "G-D4YSTFZCME"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    // ✅ Show Cart Items
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const cartList = document.getElementById("cart-items");
+    const cartTotal = document.getElementById("cart-total");
+
+    let total = 0;
+
+    if (cart.length === 0) {
+      cartList.innerHTML = "<li>No items in cart</li>";
+    } else {
+      cartList.innerHTML = "";
+      cart.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = `${item.productName} - ₹${item.price}`;
+        cartList.appendChild(li);
+        total += Number(item.price);
+      });
+    }
+
+    cartTotal.textContent = total;
+
+    // ✅ Handle Order Submission
+    async function submitOrder(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const address = document.getElementById("address").value.trim();
+      
+      
+      if (!name || !phone || !address || cart.length === 0) {
+        alert("Please fill all fields and make sure cart is not empty.");
+        return;
+      }
+
+      const now = new Date();
+      const date = now.toLocaleDateString();   // "05/08/2025"
+      const time = now.toLocaleTimeString();   // "12:30:22 PM"
+
+      try {
+        await db.collection("orders").add({
+          name,
+          phone,
+          address,
+          cart,
+          total,
+          date,
+          time,
+          timestamp: now
+        });
+
+        alert("✅ Order placed successfully!");
+        localStorage.removeItem("cart");
+        window.location.href = "index.html";
+      } catch (error) {
+        console.error("❌ Error adding order: ", error);
+        alert("Something went wrong. Try again.");
+      }
+    }
+  </script>
+</body>
+</html>
+
+
+
+G-D4YSTFZCME
